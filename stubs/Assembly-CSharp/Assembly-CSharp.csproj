@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>Assembly-CSharp</AssemblyName>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="UnityEngine.Modules" Version="6000.0.*" IncludeAssets="compile" />
+    <ProjectReference Include="../Il2Cppmscorlib/Il2Cppmscorlib.csproj" />
+  </ItemGroup>
+</Project>

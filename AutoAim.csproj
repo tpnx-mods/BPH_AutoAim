@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>BphAutoAim</AssemblyName>
+    <Authors>tpnx</Authors>
+    <Company>tpnx</Company>
+    <Version>$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/version.txt').Trim())</Version>
+    <DebugType>none</DebugType>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Plugin.cs" />
+    <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.*" IncludeAssets="compile" />
+    <PackageReference Include="UnityEngine.Modules" Version="6000.0.*" IncludeAssets="compile" />
+  </ItemGroup>
+
+  <!-- Hand-written stubs of the few game members the plugin uses, so it builds without the game. -->
+  <ItemGroup Condition="'$(Ref)' == ''">
+    <ProjectReference Include="stubs/Assembly-CSharp/Assembly-CSharp.csproj" Private="false" />
+    <ProjectReference Include="stubs/Il2Cppmscorlib/Il2Cppmscorlib.csproj" Private="false" />
+    <ProjectReference Include="stubs/Unity.InputSystem/Unity.InputSystem.csproj" Private="false" />
+  </ItemGroup>
+
+  <!-- To check against the real game: dotnet build -p:Ref=/path/with/interop -->
+  <ItemGroup Condition="'$(Ref)' != ''">
+    <Reference Include="$(Ref)/interop/Assembly-CSharp.dll;$(Ref)/interop/Il2Cppmscorlib.dll;$(Ref)/interop/Unity.InputSystem.dll" />
+  </ItemGroup>
+
+</Project>
