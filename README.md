@@ -1,8 +1,8 @@
 # BPH_AutoAim
 
-![BPH_AutoAim](https://raw.githubusercontent.com/tpnx/BPH_AutoAim/main/docs/banner.jpg)
+![BPH_AutoAim](https://raw.githubusercontent.com/tpnx-mods/BPH_AutoAim/main/docs/banner.jpg)
 
-**[Download](https://github.com/tpnx/BPH_AutoAim/releases/latest)** · [GitHub releases](https://github.com/tpnx/BPH_AutoAim/releases/latest) · [More mods by tpnx](https://www.nexusmods.com/profile/tpnx)
+**[Download](https://github.com/tpnx-mods/BPH_AutoAim/releases/latest)** · [GitHub releases](https://github.com/tpnx-mods/BPH_AutoAim/releases/latest) · [More mods by tpnx](https://www.nexusmods.com/profile/tpnx)
 
 Auto aim for **Booster Pack Heroes**, as a [BepInEx](https://github.com/BepInEx/BepInEx) plugin.
 
@@ -37,7 +37,7 @@ Install the [Booster Pack Heroes Vortex Extension](https://www.nexusmods.com/sit
 1. Extract BepInEx into the game folder, next to `Booster Pack Heroes.exe`.
 2. On Linux or Steam Deck, set the Steam launch option `WINEDLLOVERRIDES="winhttp=n,b" %command%`.
 3. Start the game once and wait for the main menu. The first start takes a few minutes and needs an internet connection. Then quit.
-4. Download `BPH_AutoAim-<version>.zip` from the [latest release](https://github.com/tpnx/BPH_AutoAim/releases/latest) and extract it into the game folder (the zip already contains the path `BepInEx\plugins\`).
+4. Download `BPH_AutoAim-<version>.zip` from the [latest release](https://github.com/tpnx-mods/BPH_AutoAim/releases/latest) and extract it into the game folder (the zip already contains the path `BepInEx\plugins\`).
 
 Start the game.
 
