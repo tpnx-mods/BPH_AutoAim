@@ -21,7 +21,8 @@ public class Plugin : BasePlugin
     }
 }
 
-// Moves the game's own cursor: booster packs, boxes and spells first, then the monster closest to the tower.
+// Moves the game's own cursor: booster packs, boxes and spells first, then monsters invisible to heroes,
+// then the monster closest to the tower.
 [HarmonyPatch]
 internal static class AimPatch
 {
@@ -37,6 +38,7 @@ internal static class AimPatch
     static float _confirmAt;
     static float _resumeAt;
     static bool _errorLogged;
+    static bool _invisibleLogged;
     static Vector2? _target;
 
     [HarmonyPostfix, HarmonyPatch(typeof(InputHandler), nameof(InputHandler.Update))]
@@ -157,13 +159,23 @@ internal static class AimPatch
         // No check for a running wave: the game does not flag every fight as one.
         if (best != null) return best;
 
+        // Monsters the heroes cannot see (bandits) can only be hit by the cursor, so they go first.
         var monsters = Monster.All;
-        for (int i = 0; i < monsters.Count; i++)
-        {
-            var m = monsters[i];
-            if (m != null && !m.IsDying && m.CurrentHP > 0f && !m.IsAbsentFromCombat)
+        for (int pass = 0; pass < 2 && best == null; pass++)
+            for (int i = 0; i < monsters.Count; i++)
+            {
+                var m = monsters[i];
+                if (m == null || m.IsDying || m.CurrentHP <= 0f) continue;
+                // The game may also count an invisible monster as absent from combat; the cursor still hits it.
+                bool invisible = m.IsInvisibleToHeroes;
+                if (pass == 0 ? !invisible : m.IsAbsentFromCombat) continue;
+                if (invisible && !_invisibleLogged)
+                {
+                    _invisibleLogged = true;
+                    Plugin.Logger.LogInfo($"Invisible monster: {m.name}, absent from combat: {m.IsAbsentFromCombat}");
+                }
                 Consider(m, Mathf.Lerp(WoundedWeight, 1f, m.CurrentHpNormalized));
-        }
+            }
         return best;
     }
 }
