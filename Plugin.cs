@@ -78,7 +78,7 @@ internal static class AimPatch
         bool choosing = hand.choosePanel != null && hand.choosePanel.activeInHierarchy;
         CardInHandUI card = choosing ? hand._presentedChooseCard : null;
         var cards = hand._cards;
-        if (!choosing && !hand._usingCard && !hand._chooseBusy && GameManager.Instance?.IsSurviveGameplayActive == true)
+        if (!choosing && !hand._usingCard && !hand._chooseBusy && Monster.All.Count > 0)
             for (int i = 0; card == null && i < cards.Count; i++)
                 if (cards[i] != null && !cards[i].IsBusy && cards[i].Definition?.RequiresSacrifice == false)
                     card = cards[i];
@@ -154,7 +154,8 @@ internal static class AimPatch
         var tomes = Tome.All;
         for (int i = 0; i < tomes.Count; i++)
             if (tomes[i] != null && !tomes[i].IsOpenedOrDestroyed) Consider(tomes[i]);
-        if (best != null || !game.IsSurviveGameplayActive) return best;
+        // No check for a running wave: the game does not flag every fight as one.
+        if (best != null) return best;
 
         var monsters = Monster.All;
         for (int i = 0; i < monsters.Count; i++)
