@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/tpnx-mods/BPH_AutoAim/compare/v1.0.1...v1.1.0) (2027-01-01)
+
+
+### Features
+
+* aim at monsters the heroes cannot see ([#6](https://github.com/tpnx-mods/BPH_AutoAim/issues/6)) ([df71c2c](https://github.com/tpnx-mods/BPH_AutoAim/commit/df71c2c48fb609c51bb4a891d60c1a2dc2676a61))
+
 ## [1.0.1](https://github.com/tpnx/BPH_AutoAim/compare/v1.0.0...v1.0.1) (2027-01-01)
 
 
