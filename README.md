@@ -13,8 +13,8 @@ The mod moves the game's own cursor for you. It opens what lies on the table fir
 | What it does | When |
 |---|---|
 | Aims at booster packs, booster boxes, spells and spell books (tomes) | whenever one is on screen |
-| Aims at the monster closest to the tower, preferring wounded ones | during a wave, when there is nothing to open |
-| Plays spell cards from your hand and accepts the "use spell" panel after 1.5 seconds | unless the spell sacrifices heroes |
+| Aims at the monster closest to the tower, preferring wounded ones | when there is nothing to open |
+| Plays spell cards from your hand and accepts the "use spell" panel after 1.5 seconds | while monsters are there, unless the spell sacrifices heroes |
 | Pauses for 3 seconds | as soon as you move a stick or the mouse, or press a button |
 | Switches off and on | **F8** |
 
