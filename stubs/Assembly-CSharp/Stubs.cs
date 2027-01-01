@@ -53,6 +53,7 @@ public class Monster : MonoBehaviour
     public static List<Monster> All => throw null;
     public bool IsDying => throw null;
     public bool IsAbsentFromCombat => throw null;
+    public bool IsInvisibleToHeroes => throw null;
     public float CurrentHP => throw null;
     public float CurrentHpNormalized => throw null;
 }
