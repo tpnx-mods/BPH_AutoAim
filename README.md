@@ -28,6 +28,10 @@ Tested on Linux with Proton and a controller. Not tested on Windows.
 
 ## Installation
 
+### With Vortex
+
+Install the [Booster Pack Heroes Vortex Extension](https://www.nexusmods.com/site/mods/3371), manage the game and let it install BepInEx. Then add `BPH_AutoAim-<version>.zip` with **Install From File**, enable it and deploy. On Linux or Steam Deck, set the launch option from step 2 below.
+
 ### Manual
 
 1. Extract BepInEx into the game folder, next to `Booster Pack Heroes.exe`.
