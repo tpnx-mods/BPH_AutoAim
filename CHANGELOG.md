@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/tpnx-mods/BPH_AutoAim/compare/v1.1.0...v1.2.0) (2027-01-02)
+
+
+### Features
+
+* parry the flying hammer of a boss ([#8](https://github.com/tpnx-mods/BPH_AutoAim/issues/8)) ([047cbb0](https://github.com/tpnx-mods/BPH_AutoAim/commit/047cbb0826a4be88fde3bac2b2081955b1cc8270))
+
 ## [1.1.0](https://github.com/tpnx-mods/BPH_AutoAim/compare/v1.0.1...v1.1.0) (2027-01-01)
 
 
