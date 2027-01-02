@@ -21,7 +21,7 @@ public class Plugin : BasePlugin
     }
 }
 
-// Moves the game's own cursor: a boss hammer that can be parried, then boss totems, then booster packs, boxes and spells first, then monsters invisible to heroes,
+// Moves the game's own cursor: a boss hammer that can be parried, then boss totems, then frozen heroes, then booster packs, boxes, spells and ice cubes, then monsters invisible to heroes,
 // then the monster closest to the tower.
 [HarmonyPatch]
 internal static class AimPatch
@@ -165,6 +165,12 @@ internal static class AimPatch
             return best;
         }
 
+        // A hero frozen in an ice cube cannot fight until the cube is broken.
+        var cubes = IceCube.All;
+        for (int i = 0; i < cubes.Count; i++)
+            if (cubes[i] != null && cubes[i].CanBeHit && !cubes[i].IsBroken && cubes[i]._heldHero != null) Consider(cubes[i]);
+        if (best != null) return best;
+
         // The healing cursor (nature realm) heals the heroes under it: the most hurt one counts.
         Hero hurt = null;
         float health = 1f;
@@ -196,6 +202,9 @@ internal static class AimPatch
         var tomes = Tome.All;
         for (int i = 0; i < tomes.Count; i++)
             if (tomes[i] != null && !tomes[i].IsOpenedOrDestroyed) Consider(tomes[i]);
+        // Ice cubes without a hero break the same way.
+        for (int i = 0; i < cubes.Count; i++)
+            if (cubes[i] != null && cubes[i].CanBeHit && !cubes[i].IsBroken) Consider(cubes[i]);
         // No check for a running wave: the game does not flag every fight as one.
         if (best != null) return best;
 

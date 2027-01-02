@@ -111,6 +111,14 @@ public class Hero : MonoBehaviour
     public float MaxHP => throw null;
 }
 
+public class IceCube : MonoBehaviour
+{
+    public static List<IceCube> All => throw null;
+    public bool CanBeHit => throw null;
+    public bool IsBroken => throw null;
+    public Hero _heldHero => throw null;
+}
+
 public class CursorDamagePerSecond : MonoBehaviour
 {
     public static bool IsHealingCursor => throw null;
