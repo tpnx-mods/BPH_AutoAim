@@ -8,7 +8,7 @@ using UnityEngine.InputSystem;
 
 namespace BphAutoAim;
 
-[BepInPlugin("tpnx.bph.autoaim", "Auto Aim", "1.3.0")] // x-release-please-version
+[BepInPlugin("tpnx.bph.autoaim", "Auto Aim", "1.4.0")] // x-release-please-version
 public class Plugin : BasePlugin
 {
     internal static ManualLogSource Logger;

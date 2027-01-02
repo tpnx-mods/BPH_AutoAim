@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/tpnx-mods/BPH_AutoAim/compare/v1.3.0...v1.4.0) (2027-01-02)
+
+
+### Features
+
+* aim at the totems that make a boss immune ([#12](https://github.com/tpnx-mods/BPH_AutoAim/issues/12)) ([402dfaa](https://github.com/tpnx-mods/BPH_AutoAim/commit/402dfaa5a30b88046fa1968aea08682647d63ca7))
+
 ## [1.3.0](https://github.com/tpnx-mods/BPH_AutoAim/compare/v1.2.0...v1.3.0) (2027-01-02)
 
 
