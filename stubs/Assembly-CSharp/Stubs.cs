@@ -83,3 +83,10 @@ public class ConsumableHandUI : MonoBehaviour
     public void UseCard(CardInHandUI card) => throw null;
     public void OnChooseUseClicked() => throw null;
 }
+
+public class BossHammer : MonoBehaviour
+{
+    public static List<BossHammer> All => throw null;
+    public bool IsParried => throw null;
+    public bool IsInParryWindow => throw null;
+}
