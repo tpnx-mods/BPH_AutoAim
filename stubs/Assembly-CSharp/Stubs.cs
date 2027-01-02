@@ -91,6 +91,18 @@ public class BossHammer : MonoBehaviour
     public bool IsInParryWindow => throw null;
 }
 
+public class BossTotem : MonoBehaviour
+{
+    public static List<BossTotem> All => throw null;
+    public bool IsDestroyed => throw null;
+}
+
+public class BossGroundTotem : MonoBehaviour
+{
+    public static List<BossGroundTotem> All => throw null;
+    public bool BeamLinked => throw null;
+}
+
 public class Hero : MonoBehaviour
 {
     public static List<Hero> All => throw null;

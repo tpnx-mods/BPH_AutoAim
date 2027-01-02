@@ -21,7 +21,7 @@ public class Plugin : BasePlugin
     }
 }
 
-// Moves the game's own cursor: a boss hammer that can be parried, then booster packs, boxes and spells first, then monsters invisible to heroes,
+// Moves the game's own cursor: a boss hammer that can be parried, then boss totems, then booster packs, boxes and spells first, then monsters invisible to heroes,
 // then the monster closest to the tower.
 [HarmonyPatch]
 internal static class AimPatch
@@ -42,6 +42,7 @@ internal static class AimPatch
     static float _resumeAt;
     static bool _errorLogged;
     static bool _invisibleLogged;
+    static bool _totemLogged;
     static Vector2? _target;
 
     [HarmonyPostfix, HarmonyPatch(typeof(InputHandler), nameof(InputHandler.Update))]
@@ -150,6 +151,19 @@ internal static class AimPatch
         for (int i = 0; i < hammers.Count; i++)
             if (hammers[i] != null && !hammers[i].IsParried && hammers[i].IsInParryWindow) Consider(hammers[i]);
         if (best != null) return best;
+
+        // Boss totems make their boss immune, so they go before everything else.
+        var totems = BossTotem.All;
+        for (int i = 0; i < totems.Count; i++)
+            if (totems[i] != null && !totems[i].IsDestroyed) Consider(totems[i]);
+        var groundTotems = BossGroundTotem.All;
+        for (int i = 0; i < groundTotems.Count; i++)
+            if (groundTotems[i] != null && groundTotems[i].BeamLinked) Consider(groundTotems[i]);
+        if (best != null)
+        {
+            if (!_totemLogged) { _totemLogged = true; Plugin.Logger.LogInfo($"Totems: {totems.Count} boss, {groundTotems.Count} ground"); }
+            return best;
+        }
 
         // The healing cursor (nature realm) heals the heroes under it: the most hurt one counts.
         Hero hurt = null;
