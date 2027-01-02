@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/tpnx-mods/BPH_AutoAim/compare/v1.2.0...v1.3.0) (2027-01-02)
+
+
+### Features
+
+* heal hurt heroes with the healing cursor ([#10](https://github.com/tpnx-mods/BPH_AutoAim/issues/10)) ([0ac6c58](https://github.com/tpnx-mods/BPH_AutoAim/commit/0ac6c5877d37e80859f68872515e44fa7345ef2f))
+
 ## [1.2.0](https://github.com/tpnx-mods/BPH_AutoAim/compare/v1.1.0...v1.2.0) (2027-01-02)
 
 
