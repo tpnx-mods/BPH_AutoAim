@@ -14,6 +14,7 @@ The mod moves the game's own cursor for you. It opens what lies on the table fir
 |---|---|
 | Aims at a boss's flying hammer to parry it | for the moment in which it can be parried |
 | Aims at booster packs, booster boxes, spells and spell books (tomes) | whenever one is on screen |
+| With a healing cursor (nature realm): aims at the most hurt hero, before the loot below half health | while a hero is hurt |
 | Aims at monsters the heroes cannot see (bandits), which only the cursor can hit | when there is nothing to open |
 | Aims at the monster closest to the tower, preferring wounded ones | when there is nothing to open |
 | Plays spell cards from your hand and accepts the "use spell" panel after 1.5 seconds | while monsters are there, unless the spell sacrifices heroes |

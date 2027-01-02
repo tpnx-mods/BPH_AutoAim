@@ -31,6 +31,9 @@ internal static class AimPatch
     const float StickDeadzone = 0.25f;
     const float MouseThreshold = 2f;
 
+    // With a healing cursor, a hero below this share of health goes before the loot.
+    const float BadlyHurt = 0.5f;
+
     // A nearly dead monster wins against a healthy one up to 1 / 0.35 (about 2.9) times closer.
     const float WoundedWeight = 0.35f;
     const float ConfirmSeconds = 1.5f;
@@ -148,6 +151,23 @@ internal static class AimPatch
             if (hammers[i] != null && !hammers[i].IsParried && hammers[i].IsInParryWindow) Consider(hammers[i]);
         if (best != null) return best;
 
+        // The healing cursor (nature realm) heals the heroes under it: the most hurt one counts.
+        Hero hurt = null;
+        float health = 1f;
+        if (CursorDamagePerSecond.IsHealingCursor)
+        {
+            var heroes = Hero.All;
+            for (int i = 0; i < heroes.Count; i++)
+            {
+                var h = heroes[i];
+                if (h == null || h.IsDying || h.CurrentHP <= 0f || h.MaxHP <= 0f || h.CurrentHP / h.MaxHP >= health) continue;
+                health = h.CurrentHP / h.MaxHP;
+                hurt = h;
+            }
+            if (health < BadlyHurt) Consider(hurt);
+            if (best != null) return best;
+        }
+
         var packs = BoosterPack.All;
         for (int i = 0; i < packs.Count; i++)
             if (packs[i] != null && !packs[i].IsOpened && !packs[i].IsDestroyedByMonsters) Consider(packs[i]);
@@ -163,6 +183,9 @@ internal static class AimPatch
         for (int i = 0; i < tomes.Count; i++)
             if (tomes[i] != null && !tomes[i].IsOpenedOrDestroyed) Consider(tomes[i]);
         // No check for a running wave: the game does not flag every fight as one.
+        if (best != null) return best;
+
+        Consider(hurt);
         if (best != null) return best;
 
         // Monsters the heroes cannot see (bandits) can only be hit by the cursor, so they go first.
