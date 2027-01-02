@@ -90,3 +90,16 @@ public class BossHammer : MonoBehaviour
     public bool IsParried => throw null;
     public bool IsInParryWindow => throw null;
 }
+
+public class Hero : MonoBehaviour
+{
+    public static List<Hero> All => throw null;
+    public bool IsDying => throw null;
+    public float CurrentHP => throw null;
+    public float MaxHP => throw null;
+}
+
+public class CursorDamagePerSecond : MonoBehaviour
+{
+    public static bool IsHealingCursor => throw null;
+}
