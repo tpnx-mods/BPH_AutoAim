@@ -14,6 +14,7 @@ The mod moves the game's own cursor for you. It opens what lies on the table fir
 |---|---|
 | Aims at a boss's flying hammer to parry it | for the moment in which it can be parried |
 | Aims at boss totems, which make their boss immune | while a boss totem shields its boss |
+| Breaks ice cubes | cubes with a frozen hero right after the totems, other cubes along with the booster packs |
 | Aims at booster packs, booster boxes, spells and spell books (tomes) | whenever one is on screen |
 | With a healing cursor (nature realm): aims at the most hurt hero, before the loot below half health | while a hero is hurt |
 | Aims at monsters the heroes cannot see (bandits), which only the cursor can hit | when there is nothing to open |
