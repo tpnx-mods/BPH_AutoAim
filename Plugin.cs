@@ -21,7 +21,7 @@ public class Plugin : BasePlugin
     }
 }
 
-// Moves the game's own cursor: booster packs, boxes and spells first, then monsters invisible to heroes,
+// Moves the game's own cursor: a boss hammer that can be parried, then booster packs, boxes and spells first, then monsters invisible to heroes,
 // then the monster closest to the tower.
 [HarmonyPatch]
 internal static class AimPatch
@@ -141,6 +141,12 @@ internal static class AimPatch
             bestDistance = distance;
             best = new Vector2(screen.x, screen.y);
         }
+
+        // A boss's returning hammer can only be parried for a moment, so it beats everything else.
+        var hammers = BossHammer.All;
+        for (int i = 0; i < hammers.Count; i++)
+            if (hammers[i] != null && !hammers[i].IsParried && hammers[i].IsInParryWindow) Consider(hammers[i]);
+        if (best != null) return best;
 
         var packs = BoosterPack.All;
         for (int i = 0; i < packs.Count; i++)
